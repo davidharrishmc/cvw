@@ -58,7 +58,8 @@ set CNT   /core/priv/priv/csr/counters
 # DONE -> BUSY: a divide starts only from IDLE (IFDivStartE and DivStartE both require state == IDLE).
 # BUSY -> IDLE: only reset or FlushE & ~StallM leave BUSY early.  A busy divider stalls E, so M holds the bubble
 # left behind the divide (InstrValidM = 0) and no trap, xRET or CSR fence can be raised in M; FlushECause ignores
-# BPWrongE while the divider is busy.  The testbench asserts reset only between programs.
+# BPWrongE while the divider is busy.  The testbench asserts reset only between programs and,
+# in warmreset.S, during a cache access.
 coverage exclude -scope $FPU/fdivsqrt/fdivsqrtfsm -ftrans state DONE->BUSY BUSY->IDLE
 coverage exclude -scope /core/mdu/mdu/div/div -ftrans state DONE->BUSY BUSY->IDLE
 
